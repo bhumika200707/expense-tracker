@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+
+    <!-- CSS LINK -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Expense Tracker</h1>
+
+    <div class="container">
+
+        <input type="text" id="name" placeholder="Expense Name">
+        <input type="number" id="amount" placeholder="Amount">
+
+        <button onclick="addExpense()">Add Expense</button>
+
+        <h2>Total: ₹<span id="total">0</span></h2>
+
+        <ul id="list"></ul>
+
+    </div>
+
+    <script>
+        let total = 0;
+
+        function addExpense() {
+            const name = document.getElementById("name").value;
+            const amount = Number(document.getElementById("amount").value);
+
+            if (!name || amount <= 0) {
+                alert("Enter valid details");
+                return;
+            }
+
+            const list = document.getElementById("list");
+
+            const li = document.createElement("li");
+            li.textContent = name + " - ₹" + amount;
+
+            const delBtn = document.createElement("button");
+            delBtn.textContent = "Delete";
+
+            delBtn.onclick = function () {
+                list.removeChild(li);
+                total -= amount;
+                document.getElementById("total").innerText = total;
+            };
+
+            li.appendChild(delBtn);
+            list.appendChild(li);
+
+            total += amount;
+            document.getElementById("total").innerText = total;
+
+            document.getElementById("name").value = "";
+            document.getElementById("amount").value = "";
+        }
+    </script>
+
+</body>
+</html>
+
